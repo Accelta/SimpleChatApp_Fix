@@ -1,0 +1,65 @@
+﻿<Window x:Class="ChatClient.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Simple Chat Client" Height="520" Width="900">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="240"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Connection bar -->
+        <StackPanel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" Margin="0,0,0,10">
+            <Label Content="IP:"/>
+            <TextBox x:Name="ipTextBox" Width="120" Text="127.0.0.1"/>
+            <Label Content="Port:" Margin="10,0,0,0"/>
+            <TextBox x:Name="portTextBox" Width="70" Text="13000"/>
+            <Label Content="Username:" Margin="10,0,0,0"/>
+            <TextBox x:Name="usernameTextBox" Width="120"/>
+            <Button x:Name="connectButton" Content="Connect" Width="90" Margin="10,0,0,0" Click="ConnectButton_Click"/>
+            <Label x:Name="modeLabel" Content="Not connected" Margin="20,0,0,0" VerticalAlignment="Center" />
+            <Button Content="Back to Public" Margin="10,0,0,0" Click="BackPublicButton_Click"/>
+        </StackPanel>
+
+        <!-- Users -->
+        <GroupBox Header="Online Users" Grid.Row="1" Grid.Column="0" Margin="0,0,10,0">
+<ListView x:Name="userListView" MouseDoubleClick="UserListView_MouseDoubleClick">
+    <ListView.View>
+        <GridView>
+            <GridViewColumn Header="Username" DisplayMemberBinding="{Binding Username}" Width="120"/>
+            <GridViewColumn Header="Endpoint" DisplayMemberBinding="{Binding Endpoint}" Width="100"/>
+        </GridView>
+    </ListView.View>
+
+    <ListView.ContextMenu>
+        <ContextMenu>
+            <!-- Ganti handlernya -->
+            <MenuItem Header="Private Chat" Click="PrivateChatMenuItem_Click"/>
+        </ContextMenu>
+    </ListView.ContextMenu>
+</ListView>
+        </GroupBox>
+
+        <!-- Chat -->
+        <ListBox x:Name="chatListBox" Grid.Row="1" Grid.Column="1"/>
+
+        <!-- Typing indicator -->
+        <Label x:Name="typingLabel" Grid.Row="2" Grid.Column="1" Foreground="Gray" Content="" Margin="0,6,0,6"/>
+
+        <!-- Input -->
+        <Grid Grid.Row="3" Grid.Column="1" Margin="0,8,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBox x:Name="messageTextBox" Grid.Column="0" VerticalAlignment="Center" IsEnabled="False" KeyDown="MessageTextBox_KeyDown"/>
+            <Button x:Name="sendButton" Content="Send" Grid.Column="1" Width="80" Margin="10,0,0,0" IsEnabled="False" Click="SendButton_Click"/>
+        </Grid>
+    </Grid>
+</Window>
